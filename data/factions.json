@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "palette_sources": {
+    "light": "PowerShell ISE theme (Microsoft Learn, 'Using a light theme')",
+    "dark": "Classic PSReadLine console colors, rendered with the Windows Terminal 'Campbell' scheme"
+  },
+  "factions": [
+    {
+      "id": "F-COMMENTS",
+      "name": "Comments",
+      "marker": "#",
+      "home_theme": "none",
+      "colors": { "light": "#006400", "dark": "#13A10E" },
+      "dark_console_name": "DarkGreen"
+    },
+    {
+      "id": "F-VARIABLES",
+      "name": "Variables",
+      "marker": "$",
+      "home_theme": "light",
+      "colors": { "light": "#FF4500", "dark": "#16C60C" },
+      "dark_console_name": "Green"
+    },
+    {
+      "id": "F-COMMANDS",
+      "name": "Commands",
+      "marker": ">",
+      "home_theme": "dark",
+      "colors": { "light": "#0000FF", "dark": "#F9F1A5" },
+      "dark_console_name": "Yellow"
+    },
+    {
+      "id": "F-STRINGS",
+      "name": "Strings",
+      "marker": "\"",
+      "home_theme": "undecided",
+      "colors": { "light": "#8B0000", "dark": "#3A96DD" },
+      "dark_console_name": "DarkCyan"
+    }
+  ],
+  "page_roles": [
+    {
+      "id": "R-DEFAULT",
+      "name": "Default text",
+      "colors": { "light": "#0000FF", "dark": "#F2F2F2" },
+      "dark_console_name": "White"
+    },
+    {
+      "id": "R-ERROR",
+      "name": "Error",
+      "colors": { "light": "#E50000", "dark": "#E74856" },
+      "dark_console_name": "Red"
+    },
+    {
+      "id": "R-BACKGROUND",
+      "name": "Background",
+      "colors": { "light": "#FFFFFF", "dark": "#0C0C0C" },
+      "dark_console_name": "Black"
+    }
+  ],
+  "lookalike_pairs": [
+    { "a": "F-COMMANDS", "b": "R-DEFAULT", "theme": "light" }
+  ]
+}

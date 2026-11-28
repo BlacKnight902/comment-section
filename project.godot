@@ -1,0 +1,24 @@
+; Engine configuration file.
+; Comment Section — Godot 4.7.2-stable (see docs/02_TECH_SPEC.md).
+; v1
+
+config_version=5
+
+[application]
+
+config/name="Comment Section"
+config/description="A turn-based strategy game where invented peoples, made of colored code text, fight for representation on a page of script."
+config/version="0.1.0"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
