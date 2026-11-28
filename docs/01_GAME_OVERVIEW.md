@@ -1,4 +1,4 @@
-# 01 — Game Overview (v3)
+# 01 — Game Overview (v4)
 
 **Comment Section** is a turn-based strategy game where invented peoples, made of
 colored code text, fight for representation on a page of script. The share of the
@@ -46,7 +46,8 @@ LATER: Keywords, Parameters, Numbers, Types, Operators, Members.
 When two factions look alike in the current theme, their text is pooled and seats split
 by influence. A faction can pay to **stand out** (bold or underline marker) or accept
 the blur and **stand together** as one voting bloc. Each flip reshuffles the pairs.
-First build: only Commands + Default text pair up, in the light theme.
+First build has two pairs: Commands + Default text in the light theme, and
+Comments + Variables in the dark theme (kin by night).
 
 ## Opponents
 

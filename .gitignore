@@ -1,0 +1,5 @@
+# Godot editor cache (rebuilt automatically)
+.godot/
+
+# Export output
+/build/

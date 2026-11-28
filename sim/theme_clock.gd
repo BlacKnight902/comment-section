@@ -1,4 +1,4 @@
-# Comment Section — theme clock (v1)
+# Comment Section — theme clock (v2)
 # Pure rules: no nodes, no rendering (see docs/02_TECH_SPEC.md).
 # Tracks the light/dark theme cycle from docs/01_GAME_OVERVIEW.md:
 # the clock always runs, factions can hold or hasten the next flip,
@@ -8,14 +8,14 @@
 class_name ThemeClock
 extends RefCounted
 
-enum Theme { LIGHT, DARK }
+enum PageTheme { LIGHT, DARK }
 
 const BASE_CYCLE_TURNS := 12  # Every cycle starts at this length.
 const MAX_CYCLE_TURNS := 16   # Holds can stretch a cycle up to this.
 const MIN_CYCLE_TURNS := 8    # Hastes can shrink a cycle down to this.
 const COOLDOWN_TURNS := 2     # No hold or haste in a cycle's first turns.
 
-var theme: Theme = Theme.LIGHT
+var theme: PageTheme = PageTheme.LIGHT
 var cycle_length: int = BASE_CYCLE_TURNS
 var turns_elapsed_in_cycle: int = 0
 var cycles_completed: int = 0
@@ -62,7 +62,7 @@ func advance_turn() -> bool:
 	turns_elapsed_in_cycle += 1
 	if turns_elapsed_in_cycle < cycle_length:
 		return false
-	theme = Theme.DARK if theme == Theme.LIGHT else Theme.LIGHT
+	theme = PageTheme.DARK if theme == PageTheme.LIGHT else PageTheme.LIGHT
 	cycles_completed += 1
 	turns_elapsed_in_cycle = 0
 	cycle_length = BASE_CYCLE_TURNS
