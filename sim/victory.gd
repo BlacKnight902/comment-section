@@ -1,8 +1,8 @@
-# Comment Section — victory (v1)
+# Comment Section — victory (v2)
 # Pure rules: no nodes, no rendering (see docs/02_TECH_SPEC.md).
 # Two win conditions from docs/01_GAME_OVERVIEW.md:
 # - Seat count (always on): most seats when the last chosen cycle ends;
-#   ties go to total influence, then to the lower faction index.
+#   ties go to cells held, then total influence, then the lower faction index.
 # - Majority (optional): more than half the seats at the end of every turn
 #   of one full theme cycle wins at once.
 class_name Victory
@@ -26,7 +26,7 @@ func _init(cycles: int = DEFAULT_CYCLES, majority: bool = true) -> void:
 
 ## Call at the end of every turn, after seats are counted and the clock has advanced.
 ## Returns the winning faction index, or NO_WINNER if the game goes on.
-func check(seats: PackedInt32Array, influence: PackedInt32Array, clock: ThemeClock, flipped: bool) -> int:
+func check(seats: PackedInt32Array, cells: PackedInt32Array, influence: PackedInt32Array, clock: ThemeClock, flipped: bool) -> int:
 	if majority_enabled:
 		var holder := _majority_of(seats)
 		if flipped:
@@ -40,18 +40,25 @@ func check(seats: PackedInt32Array, influence: PackedInt32Array, clock: ThemeClo
 		elif holder != _majority_holder:
 			_held_whole_cycle = false
 	if clock.cycles_completed >= cycles_to_play:
-		return leader(seats, influence)
+		return leader(seats, cells, influence)
 	return NO_WINNER
 
 
-## The faction with the most seats; ties go to influence, then the lower index.
-static func leader(seats: PackedInt32Array, influence: PackedInt32Array) -> int:
+## The faction with the most seats; ties go to cells held, then influence, then the lower index.
+static func leader(seats: PackedInt32Array, cells: PackedInt32Array, influence: PackedInt32Array) -> int:
 	var best := NO_WINNER
 	for i in seats.size():
-		if best == NO_WINNER or seats[i] > seats[best] \
-				or (seats[i] == seats[best] and _at(influence, i) > _at(influence, best)):
+		if best == NO_WINNER or _ranks_above(i, best, seats, cells, influence):
 			best = i
 	return best
+
+
+static func _ranks_above(i: int, j: int, seats: PackedInt32Array, cells: PackedInt32Array, influence: PackedInt32Array) -> bool:
+	if seats[i] != seats[j]:
+		return seats[i] > seats[j]
+	if _at(cells, i) != _at(cells, j):
+		return _at(cells, i) > _at(cells, j)
+	return _at(influence, i) > _at(influence, j)
 
 
 static func _majority_of(seats: PackedInt32Array) -> int:

@@ -1,4 +1,4 @@
-# 02 — Tech Spec (v1)
+# 02 — Tech Spec (v2)
 
 ## Engine
 
@@ -44,7 +44,9 @@ Rules:
 ## Testing and builds
 
 - Tests run headless (`godot --headless`) so they can run in GitHub Actions on every change.
-- The test framework is chosen at Gate 2, after checking it supports Godot 4.7.2.
+- Tests are plain Godot scripts with no add-on framework, so nothing depends on a third
+  party keeping up with Godot. Run them with `godot --headless --path . -s tests/run_tests.gd`;
+  the exit code is the number of failures.
 - Windows and Linux exports are built by CI once the first scene runs.
 
 ## Risks

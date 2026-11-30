@@ -1,6 +1,7 @@
-# Comment Section — page grid (v1)
+# Comment Section — page grid (v2)
 # Pure rules: no nodes, no rendering (see docs/02_TECH_SPEC.md).
-# The page is a grid of character cells. Each cell is empty (background)
+# The page is a grid of character cells. Each cell is empty (background),
+# public (Default text: the unaligned public, waiting to be won over),
 # or owned by one faction, stored as that faction's index in the game's
 # faction list (the order of "factions" in data/factions.json).
 class_name PageGrid
@@ -9,6 +10,7 @@ extends RefCounted
 enum Size { SMALL, STANDARD, LARGE }
 
 const EMPTY := -1
+const PUBLIC := -2
 const DIMENSIONS := {
 	Size.SMALL: Vector2i(40, 24),
 	Size.STANDARD: Vector2i(80, 24),
@@ -43,9 +45,9 @@ func get_owner(x: int, y: int) -> int:
 	return _cells[y * width + x]
 
 
-## Sets a cell's owner (EMPTY clears it). Returns false if out of bounds.
+## Sets a cell's owner (EMPTY clears it, PUBLIC makes it Default text). Returns false if out of bounds.
 func set_owner(x: int, y: int, faction: int) -> bool:
-	if not in_bounds(x, y) or faction < EMPTY:
+	if not in_bounds(x, y) or faction < PUBLIC:
 		return false
 	_cells[y * width + x] = faction
 	return true
@@ -60,3 +62,21 @@ func count_by_faction(faction_count: int) -> PackedInt32Array:
 		if owner >= 0 and owner < faction_count:
 			counts[owner] += 1
 	return counts
+
+
+func count_public() -> int:
+	return _cells.count(PUBLIC)
+
+
+## Public cells sharing an edge with the faction's text: the public it blends in with.
+func count_public_touching(faction: int) -> int:
+	var total := 0
+	for i in _cells.size():
+		if _cells[i] != PUBLIC:
+			continue
+		var x := i % width
+		var y := i / width
+		if get_owner(x + 1, y) == faction or get_owner(x - 1, y) == faction \
+				or get_owner(x, y + 1) == faction or get_owner(x, y - 1) == faction:
+			total += 1
+	return total
