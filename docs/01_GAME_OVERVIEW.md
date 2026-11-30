@@ -1,4 +1,4 @@
-# 01 — Game Overview (v4)
+# 01 — Game Overview (v5)
 
 **Comment Section** is a turn-based strategy game where invented peoples, made of
 colored code text, fight for representation on a page of script. The share of the
@@ -16,13 +16,18 @@ page your text fills is how much voice you have.
 
 | ID | Faction | Role | Light (ISE) | Dark (console) | Home theme |
 | --- | --- | --- | --- | --- | --- |
-| F-COMMENTS | Comments | Present everywhere, ignored by the interpreter: the voiceless | #006400 | DarkGreen | Neither: looks the same in both |
+| F-COMMENTS | Comments | Present everywhere, ignored by the interpreter: the voiceless | #006400 | DarkGreen | None (neutral): looks the same in both |
 | F-VARIABLES | Variables | Shapeshifters holding whatever they are handed | #FF4500 | Green | Light (loudest color on the page) |
 | F-COMMANDS | Commands | Doers and builders; the establishment | #0000FF | Yellow | Dark (blends with Default text by day) |
-| F-STRINGS | Strings | Voices and storytellers; carry meaning, never execute | #8B0000 | DarkCyan | To tune in playtesting |
+| F-STRINGS | Strings | Voices and storytellers; carry meaning, never execute | #8B0000 | DarkCyan | None (neutral) |
 
 Not factions: **Default text** (the unaligned public; light #0000FF, dark White),
 **Error** (a hazard; light #E50000, dark Red), **Background** (the space everyone competes for).
+
+**Home themes (Q-23, Q-26b).** A faction spreads **+1 cell per turn** in its home theme.
+The neutral factions, Comments and Strings, have no home theme. Instead they get the
++1 in **both themes on every other turn**, and have no reason to fight over the clock.
+Simulated over 1000 games this gave the most comebacks of the options tested.
 
 LATER: Keywords, Parameters, Numbers, Types, Operators, Members.
 
@@ -48,6 +53,7 @@ by influence. A faction can pay to **stand out** (bold or underline marker) or a
 the blur and **stand together** as one voting bloc. Each flip reshuffles the pairs.
 First build has two pairs: Commands + Default text in the light theme, and
 Comments + Variables in the dark theme (kin by night).
+By day, only public cells **touching** Commands' text count toward Commands (Q-22).
 
 ## Opponents
 
@@ -67,7 +73,7 @@ The player picks these before a game starts:
 ## Winning
 
 - **Seat count (always on):** the faction with the most seats when the last chosen
-  theme cycle ends wins. Ties are broken by total influence. (Q-10)
+  theme cycle ends wins. Ties are broken by cells held, then total influence. (Q-10, Q-24)
 - **Majority (optional early win):** a faction holding more than 50% of seats for one
   full theme cycle wins at once. (Q-13)
 

@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "palette_sources": {
     "light": "PowerShell ISE theme (Microsoft Learn, 'Using a light theme')",
     "dark": "Classic PSReadLine console colors, rendered with the Windows Terminal 'Campbell' scheme"
@@ -42,7 +42,7 @@
       "id": "F-STRINGS",
       "name": "Strings",
       "marker": "\"",
-      "home_theme": "undecided",
+      "home_theme": "none",
       "colors": {
         "light": "#8B0000",
         "dark": "#3A96DD"
@@ -90,5 +90,9 @@
       "b": "F-VARIABLES",
       "theme": "dark"
     }
-  ]
+  ],
+  "home_theme_bonus": {
+    "cells_per_turn": 1,
+    "neutral": "both themes, every other turn"
+  }
 }

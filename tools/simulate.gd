@@ -1,4 +1,4 @@
-# Comment Section — batch simulator (v2)
+# Comment Section — batch simulator (v3)
 # Plays many AI-only games with the real rules in sim/ and prints a summary.
 #   godot --headless --path . -s tools/simulate.gd -- --games 1000
 # Options: --games N  --seed S  --size small|standard|large  --public 0.20
@@ -6,7 +6,8 @@
 #
 # PLACEHOLDER RULES (not yet designed; the simulator needs something):
 # - Spread: each faction claims up to SPREAD_PER_TURN empty or public cells
-#   next to its own text each turn (+1 in its home theme, decided Q-23).
+#   next to its own text each turn (+1 in its home theme, Q-23; neutral
+#   factions get the +1 in both themes on every other turn, Q-26b).
 #   No one can take another faction's cells.
 # - AI: holds the clock in its home theme and hastens it otherwise, while it
 #   has at least AI_RESERVE influence; stands out of a pool only if that
@@ -108,6 +109,8 @@ func _play_game(seed_value: int, st: Dictionary) -> void:
 			var claimed := 0
 			var tries := 0
 			var limit := SPREAD_PER_TURN + (HOME_THEME_BONUS if clock.theme == HOME[f] else 0)
+			if HOME[f] == -1 and turn % 2 == 0:
+				limit += HOME_THEME_BONUS
 			while claimed < limit and tries < SPREAD_ATTEMPTS and owned[f].size() > 0:
 				tries += 1
 				var c: int = owned[f][rng.randi_range(0, owned[f].size() - 1)]
