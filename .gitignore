@@ -3,3 +3,6 @@
 
 # Export output
 /build/
+
+# SteamPipe build logs and cache
+/steam/output/

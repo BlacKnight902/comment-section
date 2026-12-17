@@ -1,0 +1,33 @@
+// Comment Section: SteamPipe app build.
+// Replace 1000000 (app), 1000001 (Windows depot) and 1000002 (Linux depot)
+// with the IDs shown in Steamworks under SteamPipe > Depots.
+// Paths are relative to this file. Run through steam/upload.sh.
+"AppBuild"
+{
+	"AppID" "1000000"
+	"Desc" "Comment Section build"
+	"ContentRoot" "../../build/"
+	"BuildOutput" "../output/"
+	"Preview" "0"
+	"Depots"
+	{
+		"1000001"
+		{
+			"FileMapping"
+			{
+				"LocalPath" "windows/*"
+				"DepotPath" "."
+				"recursive" "1"
+			}
+		}
+		"1000002"
+		{
+			"FileMapping"
+			{
+				"LocalPath" "linux/*"
+				"DepotPath" "."
+				"recursive" "1"
+			}
+		}
+	}
+}
